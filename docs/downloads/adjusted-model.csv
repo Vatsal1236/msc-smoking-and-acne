@@ -1,0 +1,13 @@
+comparison,term,odds_ratio,log_ci_lower,log_ci_upper,ci_lower,ci_upper,p,source
+Moderate vs mild,Smoking: yes vs no,1.397864,0.009,0.661,1.0090406217738679,1.9367280944551468,0.044,Report Table 3; notebook cells 156-157; n=1904
+Moderate vs mild,Sex: female vs male,0.544727,-0.824,-0.391,0.43867344664796787,0.6763801560392891,<0.001,Report Table 3; notebook cells 156-157; n=1904
+Moderate vs mild,Family history: no vs yes,0.988731,-0.272,0.249,0.7618542610898376,1.2827420330698114,0.932,Report Table 3; notebook cells 156-157; n=1904
+Moderate vs mild,Age (per year),1.007236,-0.04,0.054,0.9607894391523232,1.05548460215508,0.764,Report Table 3; notebook cells 156-157; n=1904
+Moderate vs mild,Onset age (per year),0.956475,-0.098,0.009,0.9066489037539209,1.0090406217738679,0.102,Report Table 3; notebook cells 156-157; n=1904
+Moderate vs mild,Duration (per year),0.963162,-0.085,0.01,0.9185122844014574,1.010050167084168,0.125,Report Table 3; notebook cells 156-157; n=1904
+Severe vs mild,Smoking: yes vs no,3.12677,0.578,1.702,1.7824699235852404,5.484906241707685,<0.001,Report Table 3; notebook cells 156-157; n=1904
+Severe vs mild,Sex: female vs male,0.459434,-1.248,-0.308,0.28707837984570167,0.7349153180090687,0.001,Report Table 3; notebook cells 156-157; n=1904
+Severe vs mild,Family history: no vs yes,0.686688,-0.983,0.231,0.37418685276715613,1.2598592394492314,0.225,Report Table 3; notebook cells 156-157; n=1904
+Severe vs mild,Age (per year),0.999703,-0.105,0.104,0.9003245225862656,1.1096004549155825,0.996,Report Table 3; notebook cells 156-157; n=1904
+Severe vs mild,Onset age (per year),0.988283,-0.125,0.101,0.8824969025845955,1.1062766417634236,0.838,Report Table 3; notebook cells 156-157; n=1904
+Severe vs mild,Duration (per year),0.94893,-0.159,0.055,0.8529963589691315,1.0565406146754943,0.337,Report Table 3; notebook cells 156-157; n=1904
