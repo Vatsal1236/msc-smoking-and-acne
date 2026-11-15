@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Vatsal Kantliwala’s MSc research case study: smoking and facial acne, statistical modelling, exploratory prediction and responsible reporting of restricted health data."
+    />
+    <meta name="theme-color" content="#173e36" />
+    <title>Smoking & facial acne — Vatsal Kantliwala</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="study-results.js" defer></script>
+    <script src="results-chart.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <!-- Header links use section anchors so the page also works when opened locally. -->
+    <header class="site-header">
+      <a
+        class="identity"
+        href="#top"
+        aria-label="Vatsal Kantliwala, top of page"
+        ><span class="monogram">vk.</span
+        ><span>Vatsal Kantliwala<small>Applied data science</small></span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#study">The study</a><a href="#findings">Findings</a
+        ><a href="#reflection">Reflection</a
+        ><a class="nav-code" href="#materials"
+          >Study notes
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M5 19 19 5M5 5h14v14" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main id="main">
+      <!-- Opening summary and the two analysis populations. -->
+      <section class="hero wrap" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot"></span> MSc research case study
+            <span class="eyebrow-sep">/</span> 2024
+          </p>
+          <h1>Smoking &<br /><em>facial acne.</em></h1>
+          <p class="hero-lede">
+            My MSc dissertation on smoking, facial acne and severity.
+          </p>
+          <p class="hero-description">
+            A health data science dissertation using routinely collected
+            dermatology data, statistical modelling and interpretable machine
+            learning.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#findings"
+              >Explore the findings
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
+            ><a class="text-link" href="#materials"
+              >Study notes
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M5 19 19 5M5 5h14v14" /></svg
+            ></a>
+          </div>
+          <p class="hero-credit">
+            University of York · Harrogate & District NHS Foundation Trust<br /><span
+              >Independent student portfolio · no institutional
+              endorsement</span
+            >
+          </p>
+        </div>
+        <aside class="hero-figure" aria-labelledby="hero-figure-title">
+          <div class="figure-kicker"><span>SMOKING ASSOCIATIONS</span></div>
+          <h2 id="hero-figure-title">Results by outcome</h2>
+          <div class="hero-estimate">
+            <div>
+              <span>Facial acne presence</span
+              ><small>Unadjusted · n = 1,982</small>
+            </div>
+            <strong>0.54<span>OR</span></strong>
+          </div>
+          <div class="hero-estimate">
+            <div>
+              <span>Severe vs mild acne</span
+              ><small>Adjusted · n = 1,904</small>
+            </div>
+            <strong>3.13<span>OR</span></strong>
+          </div>
+          <p>
+            Smokers compared with non-smokers.<br />Different outcomes and
+            analysis populations.
+          </p>
+          <div class="figure-note">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 4v11h14m-5-5 5 5-5 5" />
+            </svg>
+            Associations in a clinic sample.<br />No causal or protective
+            conclusion.
+          </div>
+        </aside>
+      </section>
+      <div class="fact-strip wrap" aria-label="Study at a glance">
+        <div><strong>2,244</strong><span>available patient records</span></div>
+        <div><strong>1,904</strong><span>in the severity analysis</span></div>
+        <div>
+          <strong>8 + 1</strong><span>candidate predictors + outcome</span>
+        </div>
+        <div>
+          <strong>Python</strong
+          ><span>pandas · statsmodels · scikit-learn</span>
+        </div>
+      </div>
+      <section class="section wrap study" id="study">
+        <div class="section-label">The study</div>
+        <div class="section-body">
+          <h2>Research questions and study population</h2>
+          <div class="two-col prose">
+            <p>
+              During my MSc Data Science dissertation, I worked with clinical
+              and academic supervisors to investigate how smoking was associated
+              with facial acne presence and severity. The source was a routinely
+              collected dermatology database from a specialist acne service.
+            </p>
+            <p>
+              My work covered data quality assessment, cohort definition,
+              missing-value handling, regression modelling and an exploratory
+              Random Forest classifier. The aim was to understand associations
+              and assess what the available features could predict.
+            </p>
+          </div>
+          <p class="inset-note">
+            <strong>Study design.</strong> A retrospective observational
+            analysis of recorded clinic data. These models do not establish
+            whether smoking preceded acne or caused changes in severity.
+          </p>
+          <h3 class="subheading">A cohort defined by the question</h3>
+          <div class="cohort">
+            <div class="cohort-step">
+              <span class="step-num">01</span>
+              <div>
+                <strong>2,244</strong>
+                <h4>Available records</h4>
+                <p>
+                  4,392 source variables; 350 retained after the
+                  high-missingness filter.
+                </p>
+              </div>
+            </div>
+            <div class="cohort-step">
+              <span class="step-num">02</span>
+              <div>
+                <strong>1,982</strong>
+                <h4>Presence analysis</h4>
+                <p>
+                  262 records without facial grading excluded. Grade 0 compared
+                  with grades 1–12.
+                </p>
+              </div>
+            </div>
+            <div class="cohort-step">
+              <span class="step-num">03</span>
+              <div>
+                <strong>1,904</strong>
+                <h4>Severity analysis</h4>
+                <p>
+                  A further 78 grade-0 records excluded. Mild, moderate and
+                  severe compared.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="distribution"
+            aria-label="Severity distribution: mild 1,323, moderate 498, severe 83"
+          >
+            <span class="mild" style="flex: 1323">69.5%</span
+            ><span class="moderate" style="flex: 498">26.2%</span
+            ><span class="severe" style="flex: 83"></span>
+          </div>
+          <div class="distribution-key">
+            <span><i class="mild"></i>Mild · 1,323 · grades 1–4</span
+            ><span><i class="moderate"></i>Moderate · 498 · grades 5–8</span
+            ><span><i class="severe"></i>Severe · 83 · 4.4% · grades 9–12</span>
+          </div>
+          <p class="micro">
+            Percentages recalculated from the recorded counts; rounded values
+            may not total 100%.
+          </p>
+          <details>
+            <summary>
+              See the modelling approach<span aria-hidden="true">+</span>
+            </summary>
+            <div class="detail-content">
+              <div class="table-scroll">
+                <table>
+                  <caption>
+                    Three analyses, each with a different purpose
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Question</th>
+                      <th>Method</th>
+                      <th>Inputs and preparation</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Facial acne presence</td>
+                      <td>Unadjusted binary logistic regression</td>
+                      <td>
+                        Smoking; most-frequent imputation of missing smoking
+                        status.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Severity among those with facial acne</td>
+                      <td>
+                        Unadjusted and adjusted multinomial logistic regression;
+                        mild reference
+                      </td>
+                      <td>
+                        Adjusted for age, sex, onset age, duration and family
+                        history. Median/mode single imputation.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Mild vs moderate-to-severe prediction</td>
+                      <td>Random Forest; RandomizedSearchCV, five folds</td>
+                      <td>
+                        Eight predictors, including skin type and skin
+                        description. A stratified 70:30 split; preprocessing
+                        fitted on the training set before CV.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                One invalid smoking code was treated as missing; “don’t know”
+                family history was also treated as missing. Age, onset and
+                duration are related, so their joint inclusion needs careful
+                review. Stratification preserves class proportions; it does not
+                remove imbalance.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <!-- The chart script updates the plot, accessible table and model description together. -->
+      <section class="findings-band" id="findings">
+        <div class="section wrap">
+          <div class="section-label">The findings</div>
+          <div class="section-body">
+            <p class="eyebrow">ASSOCIATION ANALYSIS</p>
+            <h2>Smoking was associated<br />with higher severity odds.</h2>
+            <p class="section-intro">
+              Among patients with facial acne, the smoking association was
+              stronger for severe versus mild acne. Explore the unadjusted and
+              adjusted estimates below.
+            </p>
+            <div class="results-panel">
+              <div class="panel-heading">
+                <h3>Smoking and severity</h3>
+                <div class="segmented" role="group" aria-label="Choose model">
+                  <button
+                    type="button"
+                    class="active"
+                    data-model="adjusted"
+                    aria-pressed="true"
+                  >
+                    Adjusted</button
+                  ><button
+                    type="button"
+                    data-model="unadjusted"
+                    aria-pressed="false"
+                  >
+                    Unadjusted
+                  </button>
+                </div>
+              </div>
+              <p id="model-description" class="small">
+                Adjusted for age, sex, onset age, acne duration and family
+                history.
+              </p>
+              <div
+                id="forest-chart"
+                class="forest-chart"
+                role="img"
+                aria-label="Adjusted smoking odds ratios: moderate vs mild 1.40, approximate 95% CI 1.01 to 1.94; severe vs mild 3.13, 1.78 to 5.48."
+              ></div>
+              <div class="table-scroll">
+                <table id="result-table">
+                  <caption class="sr-only">
+                    Smoking estimates, smokers compared with non-smokers; n =
+                    1,904
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Comparison</th>
+                      <th>Odds ratio</th>
+                      <th>Approx. 95% CI</th>
+                      <th>p-value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="estimate-rows">
+                    <tr>
+                      <th scope="row">Moderate vs mild</th>
+                      <td>1.40</td>
+                      <td>1.01–1.94</td>
+                      <td>0.044</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Severe vs mild</th>
+                      <td>3.13</td>
+                      <td>1.78–5.48</td>
+                      <td>&lt;0.001</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="chart-footnote">
+                n = 1,904. Reference exposure: non-smoker. CI endpoints were
+                exponentiated from rounded saved log-odds limits; these are
+                approximate conversions, not a refitted analysis.
+              </p>
+              <div class="panel-links">
+                <a href="downloads/smoking-estimates.csv" download
+                  >Download smoking estimates (CSV)
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 4v16m-6-6 6 6 6-6" /></svg></a
+                ><a href="downloads/adjusted-model.csv" download
+                  >Full adjusted model (CSV)
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 4v16m-6-6 6 6 6-6" /></svg
+                ></a>
+              </div>
+              <p class="sr-only" id="model-announcement" aria-live="polite"></p>
+            </div>
+            <div class="findings-aside">
+              <span class="note-number">!</span>
+              <div>
+                <h3>Why the presence result needs care</h3>
+                <p>
+                  The unadjusted presence model gave OR 0.54 (approx. 95% CI
+                  0.31–0.95; p = 0.032). The comparison involved 1,904 patients
+                  with and 78 without facial acne in an acne-service sample. It
+                  cannot establish that smoking prevents acne in the general
+                  population. Selection, confounding and unclear timing limit
+                  interpretation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Original ROC and SHAP figures are retained alongside their interpretation. -->
+      <section class="section wrap" id="prediction">
+        <div class="section-label">Prediction</div>
+        <div class="section-body">
+          <h2>Exploratory prediction</h2>
+          <p class="section-intro">
+            The final Random Forest explored mild versus moderate-to-severe
+            acne. Its reported performance is useful evidence of the model’s
+            limitations, rather than a basis for clinical deployment.
+          </p>
+          <div class="metric-grid">
+            <div>
+              <span>ROC AUC</span><strong>0.61</strong>
+              <p>Limited separation of the two classes.</p>
+            </div>
+            <div>
+              <span>Balanced accuracy</span><strong>58.6<span>%</span></strong>
+              <p>Average recall across the two classes.</p>
+            </div>
+            <div>
+              <span>Moderate-to-severe recall</span
+              ><strong>43<span>%</span></strong>
+              <p>More than half of these cases were missed.</p>
+            </div>
+          </div>
+          <div class="baseline">
+            <div>
+              <h3>Accuracy needs a reference point.</h3>
+              <p>
+                The model’s reported 65% accuracy was below an always-mild
+                baseline of 69.4% on the reported test set. That baseline has
+                50% balanced accuracy and zero recall for moderate-to-severe
+                cases.
+              </p>
+            </div>
+            <div class="baseline-bars">
+              <div>
+                <span>Random Forest</span><strong>65%</strong
+                ><i style="--bar: 65%; --bar-color: var(--green)"></i>
+              </div>
+              <div>
+                <span>Always predict mild</span><strong>69.4%</strong
+                ><i style="--bar: 69.4056%; --bar-color: var(--muted)"></i>
+              </div>
+              <small>Test set: 397 mild + 175 moderate-to-severe = 572</small>
+            </div>
+          </div>
+          <details>
+            <summary>
+              Inspect the archived ROC and SHAP figures<span aria-hidden="true"
+                >+</span
+              >
+            </summary>
+            <div class="detail-content">
+              <p>
+                <strong>Historical figures, preserved unchanged.</strong> The
+                ROC image’s phrase “moderate discrimination power” overstates
+                the result; this portfolio describes AUC 0.61 as limited
+                discrimination. The images have not been redrawn from estimated
+                coordinates.
+              </p>
+              <div class="figure-grid">
+                <figure>
+                  <a
+                    href="assets/archived-roc.png"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/archived-roc.png"
+                      width="726"
+                      height="623"
+                      loading="lazy"
+                      alt="Archived ROC plot: orange curve above the diagonal, reported AUC 0.61. Its moderate-discrimination annotation is corrected in the adjacent text."
+                  /></a>
+                  <figcaption>
+                    ROC · supplied dissertation figure. Raw predictions are
+                    unavailable, so the curve and its uncertainty cannot be
+                    recomputed.
+                  </figcaption>
+                </figure>
+                <figure>
+                  <a
+                    href="assets/archived-shap.png"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="assets/archived-shap.png"
+                      width="767"
+                      height="775"
+                      loading="lazy"
+                      alt="Archived mean absolute SHAP bar plot: sex, age and duration have the largest contributions, followed by onset, skin type category 3 and smoking category 2."
+                  /></a>
+                  <figcaption>
+                    SHAP · mean absolute contributions for the
+                    moderate-to-severe output. Feature ranking explains this
+                    model; it does not establish causation or direction.
+                  </figcaption>
+                </figure>
+              </div>
+              <p class="small">
+                <strong>Reading the encoded labels:</strong> Sex_2.0 = female
+                indicator; Smoke_2.0 = non-smoker indicator; Family_2.0 = no
+                family history indicator; ONSET = age at acne onset. Skin_type
+                and Descript_skin are one-hot category indicators, not
+                continuous scales. Per-category SHAP values are not
+                grouped-variable importance.
+              </p>
+              <div class="table-scroll">
+                <table>
+                  <caption>
+                    Reported classification results, dissertation Table 4
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Class</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1</th>
+                      <th>Support</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Mild</td>
+                      <td>0.75</td>
+                      <td>0.74</td>
+                      <td>0.74</td>
+                      <td>397</td>
+                    </tr>
+                    <tr>
+                      <td>Moderate-to-severe</td>
+                      <td>0.42</td>
+                      <td>0.43</td>
+                      <td>0.43</td>
+                      <td>175</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small">
+                The final ML branch is present in the notebook but lacks saved
+                outputs. These metrics therefore come from the report and
+                supplied figures, not from a successful new execution.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <!-- Retrospective reflections on the methods used during the dissertation. -->
+      <section class="reflection-band" id="reflection">
+        <div class="section wrap">
+          <div class="section-label">Reflection</div>
+          <div class="section-body">
+            <p class="eyebrow">WHAT I WOULD DO NEXT</p>
+            <h2>What I learned and would improve</h2>
+            <div class="reflection-rows">
+              <article>
+                <div>
+                  <h3>Keep preprocessing inside cross-validation.</h3>
+                  <p>
+                    The original final branch fitted preprocessing on the
+                    training set before the CV search. A pipeline would fit
+                    imputation and encoding separately within each fold.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <div>
+                  <h3>Make assumptions and uncertainty visible.</h3>
+                  <p>
+                    Review the dependency between age, onset and duration.
+                    Compare complete-case and suitable multiple-imputation
+                    analyses. Examine missingness and avoid treating a
+                    single-imputation confidence interval as capturing all
+                    uncertainty.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <div>
+                  <h3>Separate model selection from evaluation.</h3>
+                  <p>
+                    Class weights were manually changed after the search. A
+                    future study would document that decision, lock model
+                    choices before final testing, compare simple baselines, and
+                    assess calibration and external validity.
+                  </p>
+                </div>
+              </article>
+              <article>
+                <div>
+                  <h3>Match the claim to the study design.</h3>
+                  <p>
+                    Only 83 records were in the severe category. Referral
+                    selection, residual confounding and exposure timing limit
+                    the conclusions. SHAP describes model behaviour; neither
+                    SHAP nor these regression models proves a causal effect.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Study materials and governance explain the scope of the archived results. -->
+      <section class="section wrap" id="materials">
+        <div class="section-label">Study notes</div>
+        <div class="section-body">
+          <h2>Methods, results and data access</h2>
+          <p class="section-intro">
+            This page brings together the findings from my 2024 dissertation and
+            my reflections on the analysis. The methods note records the model
+            specifications, reporting corrections and limitations.
+          </p>
+          <p class="prose">
+            The study used anonymised dermatology records under a University–NHS
+            data-sharing agreement. My access to the source data ended with the
+            dissertation. I have confirmed permission to share the historical
+            aggregate results and figures presented here. Patient records and
+            saved patient-level notebook outputs remain restricted.
+          </p>
+          <div class="resource-links">
+            <a class="resource-link" href="study-methods.md"
+              ><div>
+                <strong>Download the methods note</strong
+                ><small
+                  >Cohort definitions, statistical models and
+                  interpretation</small
+                >
+              </div></a
+            >
+            <a
+              class="resource-link"
+              href="downloads/smoking-estimates.csv"
+              download
+              ><div>
+                <strong>Download the smoking estimates</strong
+                ><small
+                  >Odds ratios and approximate 95% confidence intervals ·
+                  CSV</small
+                >
+              </div></a
+            >
+            <a
+              class="resource-link"
+              href="downloads/adjusted-model.csv"
+              download
+              ><div>
+                <strong>Download the adjusted model table</strong
+                ><small>All reported non-intercept terms · CSV</small>
+              </div></a
+            >
+          </div>
+          <h3 class="subheading">Acknowledgements</h3>
+          <p class="prose">
+            I completed this dissertation for the MSc Data Science at the
+            University of York, supervised by Alison Layton and Lewis Paton. I
+            am grateful for their clinical and statistical guidance throughout
+            the project.
+          </p>
+          <p class="inset-note">
+            The results are drawn from the dissertation report, saved regression
+            outputs and original figures. The original data and fitted models
+            are unavailable, which limits independent reproduction of the
+            analysis.
+          </p>
+        </div>
+      </section>
+      <section class="about wrap">
+        <div>
+          <p class="eyebrow">ABOUT THE RESEARCHER</p>
+          <h2>Vatsal Kantliwala</h2>
+          <p>
+            MSc Data Science, University of York. Interested in applied health
+            data science, epidemiology and clear, reproducible analytical work.
+          </p>
+        </div>
+        <div>
+          <p>
+            This project developed my experience of working with complex
+            clinical data, discussing analytical choices with supervisors and
+            communicating limitations to a mixed clinical and academic audience.
+          </p>
+          <a
+            class="text-link"
+            href="https://github.com/Vatsal1236/msc-smoking-and-acne"
+            target="_blank"
+            rel="noopener"
+            >View the project on GitHub
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M5 5h14v14" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <p>Vatsal Kantliwala <span>·</span> Research 2024 / portfolio 2026</p>
+      <p>Student research · no patient data · not a clinical tool</p>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
