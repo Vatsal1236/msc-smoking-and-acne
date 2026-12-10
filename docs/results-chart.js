@@ -1,89 +1,165 @@
 "use strict";
-// Read the reported smoking estimates loaded by study-results.js.
-// This script changes the presentation when a reader selects a model.
-const estimates = window.ACNE_EVIDENCE.smoking_estimates;
-const modelText = {
-  adjusted:
-    "Adjusted for age, sex, onset age, acne duration and family history.",
-  unadjusted:
-    "Smoking as the only predictor. No adjustment for other characteristics.",
-};
-// Rebuild the plot and table from the same selected estimates.
-function drawModel(model) {
-  const rows = estimates.filter((row) => row.model === model);
+
+function setUpModelSwitch() {
+  const estimates = window.ACNE_EVIDENCE?.smoking_estimates;
+  if (!estimates) return;
+
+  const controls = document.querySelector(".model-switch");
+  const buttons = [...controls.querySelectorAll("[data-model]")];
+  const figure = document.getElementById("forest-figure");
   const chart = document.getElementById("forest-chart");
-  const axisMin = 0.5,
-    axisMax = 6,
-    left = 36,
-    right = 612;
-  // A logarithmic axis gives equal spacing to equal ratios. OR = 1 is the reference.
-  const x = (value) =>
-    left +
-    ((Math.log(value) - Math.log(axisMin)) /
-      (Math.log(axisMax) - Math.log(axisMin))) *
-      (right - left);
-  let svg =
-    '<svg viewBox="0 0 650 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
-  [0.5, 1, 2, 4, 6].forEach((tick) => {
-    svg += `<line x1="${x(tick)}" y1="18" x2="${x(tick)}" y2="171" stroke="${tick === 1 ? "#7f8a76" : "#e5e9de"}" ${tick === 1 ? 'stroke-dasharray="4 5"' : ""}/>`;
-    svg += `<text x="${x(tick)}" y="191" text-anchor="middle" fill="#62746b" font-family="Arial,sans-serif" font-size="12">${tick}</text>`;
-  });
-  // Each interval is drawn with end caps and a point for the reported odds ratio.
-  rows.forEach((row, index) => {
-    const y = 65 + index * 80;
-    svg += `<text x="36" y="${y - 23}" fill="#1c302b" font-family="Arial,sans-serif" font-size="13">${row.comparison}</text>`;
-    svg += `<line x1="${x(row.ci_lower)}" y1="${y}" x2="${x(row.ci_upper)}" y2="${y}" stroke="#173e36" stroke-width="3"/>`;
-    [row.ci_lower, row.ci_upper].forEach(
-      (v) =>
-        (svg += `<line x1="${x(v)}" y1="${y - 7}" x2="${x(v)}" y2="${y + 7}" stroke="#173e36" stroke-width="2"/>`),
-    );
-    svg += `<circle cx="${x(row.or)}" cy="${y}" r="7" fill="#173e36" stroke="#fffefa" stroke-width="2"/>`;
-  });
-  svg +=
-    '<text x="325" y="219" text-anchor="middle" fill="#62746b" font-family="Arial,sans-serif" font-size="11">Odds ratio · logarithmic scale · dashed line = 1</text></svg>';
-  chart.innerHTML = svg;
-  chart.setAttribute(
-    "aria-label",
-    `${model} smoking odds ratios. ` +
-      rows
-        .map(
-          (r) =>
-            `${r.comparison}: ${r.or.toFixed(2)}, approximate 95% CI ${r.ci_lower.toFixed(2)} to ${r.ci_upper.toFixed(2)}`,
-        )
-        .join(". "),
-  );
-  // Keep numerical values available as a readable table for assistive technology.
-  const tbody = document.getElementById("estimate-rows");
-  tbody.replaceChildren();
-  rows.forEach((r) => {
-    const tr = document.createElement("tr");
-    [
-      r.comparison,
-      r.or.toFixed(2),
-      `${r.ci_lower.toFixed(2)}–${r.ci_upper.toFixed(2)}`,
-      r.p,
-    ].forEach((value, index) => {
-      const cell = document.createElement(index === 0 ? "th" : "td");
-      if (index === 0) cell.scope = "row";
-      cell.textContent = value;
-      tr.append(cell);
+  const tableBody = document.getElementById("estimate-rows");
+  const description = document.getElementById("model-description");
+  const output = document.getElementById("model-output");
+  const status = document.getElementById("model-announcement");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const modelDescriptions = {
+    adjusted: description.textContent.trim().replace(/\s+/g, " "),
+    unadjusted: "Smoking was the only predictor in this model.",
+  };
+  const ticks = [0.5, 1, 2, 4, 6];
+  let selectedModel = "adjusted";
+  let animation;
+
+  // Use the same log scale for both models so their intervals can be compared.
+  function position(value) {
+    const min = ticks[0];
+    const max = ticks[ticks.length - 1];
+    return 100 * Math.log(value / min) / Math.log(max / min);
+  }
+
+  function chartElement(className, label) {
+    const element = document.createElement("div");
+    element.className = className;
+    if (label !== undefined) element.textContent = label;
+    return element;
+  }
+
+  function drawPlot(rows) {
+    const plot = document.createDocumentFragment();
+
+    for (const row of rows) {
+      const line = chartElement("forest-row");
+      const label = chartElement("forest-label", row.comparison);
+      const track = chartElement("forest-track");
+      const reference = chartElement("forest-reference");
+      const interval = chartElement("forest-interval");
+      const point = chartElement("forest-point");
+      const lower = position(row.ci_lower);
+      const upper = position(row.ci_upper);
+
+      reference.style.setProperty("--position", position(1) + "%");
+      interval.style.setProperty("--position", lower + "%");
+      interval.style.setProperty("--width", (upper - lower) + "%");
+      point.style.setProperty("--position", position(row.or) + "%");
+      track.append(reference, interval, point);
+      line.append(label, track);
+      plot.append(line);
+    }
+
+    const axis = chartElement("forest-ticks");
+    for (const value of ticks) {
+      const label = chartElement("forest-tick", value);
+      label.style.setProperty("--position", position(value) + "%");
+      axis.append(label);
+    }
+    plot.append(axis);
+    chart.replaceChildren(plot);
+  }
+
+  // Both displays use the same estimates, including the rounded CI conversions.
+  function render(model) {
+    const rows = estimates.filter((row) => row.model === model);
+    drawPlot(rows);
+
+    const tableRows = rows.map((row) => {
+      const tr = document.createElement("tr");
+      const label = document.createElement("th");
+      label.scope = "row";
+      label.textContent = row.comparison;
+      tr.append(label);
+
+      const interval = row.ci_lower.toFixed(2) + "-" + row.ci_upper.toFixed(2);
+      const values = [row.or.toFixed(2), interval, row.p];
+      for (const value of values) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        tr.append(cell);
+      }
+      return tr;
     });
-    tbody.append(tr);
-  });
-  document.getElementById("model-description").textContent = modelText[model];
-  // aria-pressed communicates which model is active to keyboard and screen-reader users.
-  document.querySelectorAll("[data-model]").forEach((button) => {
-    const selected = button.dataset.model === model;
-    button.classList.toggle("active", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
+    tableBody.replaceChildren(...tableRows);
+    description.textContent = modelDescriptions[model];
+
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.model === model));
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const model = button.dataset.model;
+      if (model === selectedModel) return;
+
+      selectedModel = model;
+      render(model);
+
+      // Update the view in place and leave keyboard focus on the control.
+      status.textContent = button.textContent.trim() + " estimates shown.";
+      animation?.cancel();
+      if (!reduceMotion.matches && typeof output.animate === "function") {
+        animation = output.animate(
+          [{ opacity: 0.7, transform: "translateY(3px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 160, easing: "ease-out" },
+        );
+      }
+    });
+  }
+
+  render(selectedModel);
+  controls.hidden = false;
+  figure.hidden = false;
 }
-// Announce user-initiated changes without moving keyboard focus.
-document.querySelectorAll("[data-model]").forEach((button) =>
-  button.addEventListener("click", () => {
-    drawModel(button.dataset.model);
-    document.getElementById("model-announcement").textContent =
-      `${button.textContent} estimates shown. ${modelText[button.dataset.model]}`;
-  }),
-);
-drawModel("adjusted");
+
+function trackStudySections() {
+  const nav = document.querySelector(".section-nav");
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+  const mobileNav = window.matchMedia("(max-width: 51rem)");
+  let currentIndex = 0;
+  let framePending = false;
+
+  // Read the boundary below the sticky bar and check at most once per frame.
+  function update() {
+    framePending = false;
+    const navBottom = mobileNav.matches ? nav.getBoundingClientRect().bottom : 0;
+    const readingLine = Math.max(100, navBottom + 32);
+    const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+    let activeIndex = 0;
+
+    for (const [index, section] of sections.entries()) {
+      if (section.getBoundingClientRect().top <= readingLine) activeIndex = index;
+    }
+    if (atBottom) activeIndex = sections.length - 1;
+    if (activeIndex === currentIndex) return;
+
+    links[currentIndex].removeAttribute("aria-current");
+    links[activeIndex].setAttribute("aria-current", "location");
+    currentIndex = activeIndex;
+  }
+
+  function scheduleUpdate() {
+    if (framePending) return;
+    framePending = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("pageshow", scheduleUpdate);
+  document.addEventListener("toggle", scheduleUpdate, true);
+  update();
+}
+
+setUpModelSwitch();
+trackStudySections();

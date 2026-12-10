@@ -1,9 +1,8 @@
-// Aggregate estimates transcribed from the dissertation and saved regression summaries.
-// Confidence limits use exp(saved log limits) and retain their original rounding uncertainty.
+"use strict";
+
+// Aggregate study results. Approximate confidence limits come from exponentiating the rounded log-odds limits.
+// Keep the regression estimates in step with the CSV downloads.
 window.ACNE_EVIDENCE = {
-  status: "Historical aggregate results; no NHS analysis rerun",
-  study_year: 2024,
-  portfolio_year: 2026,
   cohort: {
     available: 2244,
     missing_face_grade: 262,
@@ -24,7 +23,6 @@ window.ACNE_EVIDENCE = {
       log_ci_upper: -0.054,
       p: "0.032",
       n: 1982,
-      source: "Report Table 1; notebook cells 77\u201378",
       ci_lower: 0.3051352982246155,
       ci_upper: 0.9474321065017983,
     },
@@ -36,7 +34,6 @@ window.ACNE_EVIDENCE = {
       log_ci_upper: 0.495,
       p: "0.250",
       n: 1904,
-      source: "Report Table 2; notebook cells 98\u201399",
       ci_lower: 0.8789739655455832,
       ci_upper: 1.640498239057044,
     },
@@ -48,7 +45,6 @@ window.ACNE_EVIDENCE = {
       log_ci_upper: 1.463,
       p: "0.001",
       n: 1904,
-      source: "Report Table 2; notebook cells 98\u201399",
       ci_lower: 1.49331726849996,
       ci_upper: 4.318896803139479,
     },
@@ -60,7 +56,6 @@ window.ACNE_EVIDENCE = {
       log_ci_upper: 0.661,
       p: "0.044",
       n: 1904,
-      source: "Report Table 3; notebook cells 156\u2013157",
       ci_lower: 1.0090406217738679,
       ci_upper: 1.9367280944551468,
     },
@@ -72,7 +67,6 @@ window.ACNE_EVIDENCE = {
       log_ci_upper: 1.702,
       p: "<0.001",
       n: 1904,
-      source: "Report Table 3; notebook cells 156\u2013157",
       ci_lower: 1.7824699235852404,
       ci_upper: 5.484906241707685,
     },
@@ -95,8 +89,5 @@ window.ACNE_EVIDENCE = {
       recall: 0.43,
       f1: 0.43,
     },
-    source:
-      "Report Table 4 and supplied ROC figure; final notebook branch has no saved outputs",
-    note: "Rounded reported values. Raw predictions and trained model unavailable; uncertainty intervals cannot be recovered.",
   },
 };
