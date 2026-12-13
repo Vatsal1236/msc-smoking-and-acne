@@ -18,11 +18,11 @@ The presence analysis included 1,982 records. The severity analysis included 1,9
 
 | Smoking comparison | Odds ratio | Approximate 95% CI | p-value |
 |---|---:|---|---|
-| Facial acne presence, unadjusted | 0.54 | 0.31–0.95 | 0.032 |
-| Moderate vs mild, unadjusted | 1.20 | 0.88–1.64 | 0.250 |
-| Severe vs mild, unadjusted | 2.54 | 1.49–4.32 | 0.001 |
-| Moderate vs mild, adjusted | 1.40 | 1.01–1.94 | 0.044 |
-| Severe vs mild, adjusted | 3.13 | 1.78–5.48 | <0.001 |
+| Facial acne presence, unadjusted | 0.54 | 0.31-0.95 | 0.032 |
+| Moderate vs mild, unadjusted | 1.20 | 0.88-1.64 | 0.250 |
+| Severe vs mild, unadjusted | 2.54 | 1.49-4.32 | 0.001 |
+| Moderate vs mild, adjusted | 1.40 | 1.01-1.94 | 0.044 |
+| Severe vs mild, adjusted | 3.13 | 1.78-5.48 | <0.001 |
 
 The adjusted severity model included age, sex, onset age, duration and family history. Confidence limits were converted from the saved, rounded log-odds limits using exponentiation.
 
@@ -44,4 +44,4 @@ The Random Forest had a reported ROC AUC of 0.61 and balanced accuracy of 58.6%.
 
 ## Data and acknowledgements
 
-The research was supervised by Alison Layton and Lewis Paton. Permission to share the historical aggregate outputs and figures has been confirmed. The original NHS data access ended after the dissertation, so the analysis cannot be rerun from this repository. Details are recorded in [DATA_ETHICS.md](DATA_ETHICS.md).
+The research was supervised by [Professor Alison Layton](https://www.hyms.ac.uk/about/people/alison-layton) and [Dr Lewis Paton](https://www.hyms.ac.uk/about/people/lewis-paton). This portfolio of the MSc Data Science dissertation research project uses the historical aggregate outputs and figures. The original NHS data access ended after the dissertation, so the analysis cannot be rerun from this repository. Details are recorded in [DATA_ETHICS.md](DATA_ETHICS.md).

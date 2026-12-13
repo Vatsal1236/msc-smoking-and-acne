@@ -1,6 +1,6 @@
-model,comparison,or,log_ci_lower,log_ci_upper,p,n,source,ci_lower,ci_upper
-presence,Facial acne present vs absent,0.537679,-1.187,-0.054,0.032,1982,Report Table 1; notebook cells 77–78,0.3051352982246155,0.9474321065017983
-unadjusted,Moderate vs mild,1.200924,-0.129,0.495,0.250,1904,Report Table 2; notebook cells 98–99,0.8789739655455832,1.640498239057044
-unadjusted,Severe vs mild,2.539683,0.401,1.463,0.001,1904,Report Table 2; notebook cells 98–99,1.49331726849996,4.318896803139479
-adjusted,Moderate vs mild,1.397864,0.009,0.661,0.044,1904,Report Table 3; notebook cells 156–157,1.0090406217738679,1.9367280944551468
-adjusted,Severe vs mild,3.12677,0.578,1.702,<0.001,1904,Report Table 3; notebook cells 156–157,1.7824699235852404,5.484906241707685
+model,comparison,or,log_ci_lower,log_ci_upper,p,n,ci_lower,ci_upper
+presence,Facial acne present vs absent,0.537679,-1.187,-0.054,0.032,1982,0.3051352982246155,0.9474321065017983
+unadjusted,Moderate vs mild,1.200924,-0.129,0.495,0.250,1904,0.8789739655455832,1.640498239057044
+unadjusted,Severe vs mild,2.539683,0.401,1.463,0.001,1904,1.49331726849996,4.318896803139479
+adjusted,Moderate vs mild,1.397864,0.009,0.661,0.044,1904,1.0090406217738679,1.9367280944551468
+adjusted,Severe vs mild,3.12677,0.578,1.702,<0.001,1904,1.7824699235852404,5.484906241707685
