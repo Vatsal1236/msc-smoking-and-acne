@@ -12,6 +12,87 @@ The website presents the research questions, cohort, statistical findings, origi
 - Read the [study methods and limitations](docs/study-methods.md) for model specifications and reporting corrections.
 - Download the [smoking estimates](docs/downloads/smoking-estimates.csv) and [adjusted model table](docs/downloads/adjusted-model.csv).
 
+## Research workflow
+
+See how NHS dermatology records were screened, which records fed each analysis, and how those analyses connect to the [findings below](#main-findings).
+
+```mermaid
+---
+config:
+  htmlLabels: false
+  markdownAutoWrap: false
+  themeVariables:
+    fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif'
+    fontSize: '17px'
+  flowchart:
+    nodeSpacing: 24
+    rankSpacing: 34
+    padding: 14
+    wrappingWidth: 212
+---
+flowchart TD
+    accTitle: Dissertation research workflow
+    accDescr: NHS dermatology records were screened for missing data. Records with a facial grade supported the presence analysis. Records with facial acne also supported a three-level severity analysis and a two-class prediction task. The public portfolio brings together the aggregate regression results and the archived model figures.
+
+    records(["`**NHS dermatology records**
+    2,244 available records`"])
+    screen["`**Screen for missing data**
+    Drop variables with
+    over 80% missing data
+    Exclude 262 with no grade`"]
+    graded["`**Graded cohort**
+    1,982 with a facial grade`"]
+    cases["`**Facial acne cohort**
+    Exclude 78 grade-0 records
+    Keep 1,904 records`"]
+
+    presence["`**Presence outcome**
+    Grade 0 vs grades 1–12`"]
+    severity["`**Severity outcome**
+    Mild, moderate or severe`"]
+    prediction["`**Prediction target**
+    Mild vs moderate-to-severe`"]
+
+    presenceModel["`**Binary logit**
+    Smoking as sole predictor`"]
+    severityModel["`**Multinomial logit**
+    Unadjusted and adjusted
+    Mild as the reference`"]
+    split["`**Stratified split**
+    70% training · 30% test`"]
+    train["`**Random Forest training**
+    Fit preprocessing on the
+    training split before tuning
+    with five-fold CV`"]
+    test["`**Held-out evaluation**
+    ROC and per-class metrics`"]
+
+    estimates["`**Smoking odds ratios**
+    Convert saved intervals
+    to the odds-ratio scale`"]
+    archive["`**Portfolio outputs**
+    Aggregate estimate tables
+    ROC and SHAP figures`"]
+
+    records --> screen --> graded
+    graded --> presence --> presenceModel --> estimates
+    graded --> cases
+    cases --> severity --> severityModel --> estimates
+    cases --> prediction --> split --> train --> test
+    estimates --> archive
+    test --> archive
+
+    classDef cohort fill:#e9eff8,stroke:#526985,color:#172b42
+    classDef association fill:#e4f4ef,stroke:#347463,color:#143b32
+    classDef classification fill:#f2eafb,stroke:#79589a,color:#38214e
+    classDef output fill:#253853,stroke:#7085a0,color:#ffffff
+    class records,screen,graded,cases cohort
+    class presence,presenceModel,severity,severityModel,estimates association
+    class prediction,split,train,test classification
+    class archive output
+    linkStyle default stroke:#7488a3,stroke-width:1.5px
+```
+
 ## Main findings
 
 The presence analysis included 1,982 records. The severity analysis included 1,904 records, comprising 1,323 mild, 498 moderate and 83 severe cases.
