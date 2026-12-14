@@ -8,7 +8,7 @@ The website presents the research questions, cohort, statistical findings, origi
 
 ## Read the study
 
-- Open `docs/index.html` in a browser to view the complete case study.
+- [View the live case study](https://vatsal1236.github.io/msc-smoking-and-acne/).
 - Read the [study methods and limitations](docs/study-methods.md) for model specifications and reporting corrections.
 - Download the [smoking estimates](docs/downloads/smoking-estimates.csv) and [adjusted model table](docs/downloads/adjusted-model.csv).
 
