@@ -8,7 +8,7 @@ The website presents the research questions, cohort, statistical findings, origi
 
 ## Read the study
 
-- Open `docs/index.html` in a browser to view the complete case study.
+- [View the live case study](https://vatsal1236.github.io/msc-smoking-and-acne/).
 - Read the [study methods and limitations](docs/study-methods.md) for model specifications and reporting corrections.
 - Download the [smoking estimates](docs/downloads/smoking-estimates.csv) and [adjusted model table](docs/downloads/adjusted-model.csv).
 
@@ -125,4 +125,4 @@ The Random Forest had a reported ROC AUC of 0.61 and balanced accuracy of 58.6%.
 
 ## Data and acknowledgements
 
-The research was supervised by [Professor Alison Layton](https://www.hyms.ac.uk/about/people/alison-layton) and [Dr Lewis Paton](https://www.hyms.ac.uk/about/people/lewis-paton). This portfolio of the MSc Data Science dissertation research project uses the historical aggregate outputs and figures. The original NHS data access ended after the dissertation, so the analysis cannot be rerun from this repository. Details are recorded in [DATA_ETHICS.md](DATA_ETHICS.md).
+The research was supervised by <a href="https://www.hyms.ac.uk/about/people/alison-layton" target="_blank" rel="noopener noreferrer">Professor Alison Layton</a> and <a href="https://www.hyms.ac.uk/about/people/lewis-paton" target="_blank" rel="noopener noreferrer">Dr Lewis Paton</a>. This portfolio of the MSc Data Science dissertation research project uses the historical aggregate outputs and figures. The original NHS data access ended after the dissertation, so the analysis cannot be rerun from this repository. Details are recorded in [DATA_ETHICS.md](DATA_ETHICS.md).
