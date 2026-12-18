@@ -125,4 +125,4 @@ The Random Forest had a reported ROC AUC of 0.61 and balanced accuracy of 58.6%.
 
 ## Data and acknowledgements
 
-The research was supervised by [Professor Alison Layton](https://www.hyms.ac.uk/about/people/alison-layton) and [Dr Lewis Paton](https://www.hyms.ac.uk/about/people/lewis-paton). This portfolio of the MSc Data Science dissertation research project uses the historical aggregate outputs and figures. The original NHS data access ended after the dissertation, so the analysis cannot be rerun from this repository. Details are recorded in [DATA_ETHICS.md](DATA_ETHICS.md).
+The research was supervised by [Professor Alison Layton](https://www.hyms.ac.uk/about/people/alison-layton){:target="_blank"} and [Dr Lewis Paton](https://www.hyms.ac.uk/about/people/lewis-paton){:target="_blank"}. This portfolio of the MSc Data Science dissertation research project uses the historical aggregate outputs and figures. The original NHS data access ended after the dissertation, so the analysis cannot be rerun from this repository. Details are recorded in [DATA_ETHICS.md](DATA_ETHICS.md).
