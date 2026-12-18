@@ -7,64 +7,86 @@
       name="description"
       content="Vatsal Kantliwala's University of York MSc dissertation on smoking and facial acne using routinely collected NHS dermatology records."
     />
-    <meta name="theme-color" content="#f7f8f4" />
+    <meta name="theme-color" content="#faf9f5" />
     <title>Smoking and facial acne | Vatsal Kantliwala</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/font.css" />
     <link rel="stylesheet" href="site.css" />
     <script src="study-results.js" defer></script>
     <script src="results-chart.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header wrap">
-      <a class="site-name" href="#top">Vatsal Kantliwala</a>
-      <p>Health data science portfolio</p>
+    <header class="site-header">
+      <div class="wrap masthead">
+        <a class="site-name" href="#top"><img src="assets/favicon.svg" alt="" width="36" height="36" />Vatsal Kantliwala</a>
+        <p>Health data science portfolio</p>
+        <a class="repository" href="https://github.com/Vatsal1236/msc-smoking-and-acne" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="19" height="19" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-1.08-2.7-1.08-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 3.72c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49l-.01 2.33c0 .21.15.45.55.38A8 8 0 0 0 8 0Z"/>
+          </svg>
+          Project on GitHub <span aria-hidden="true">&nearr;</span>
+        </a>
+      </div>
     </header>
 
     <main id="main">
-      <div class="hero wrap">
+      <section class="hero wrap" aria-labelledby="title">
         <div class="hero-copy">
-          <p class="project-meta">MSc Data Science dissertation &middot; University of York, 2024</p>
-          <h1>Smoking and<br class="title-break" /> facial acne</h1>
+          <p class="project-meta">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+              <path d="m1 9 11-5 11 5-11 5zM5 11v5q7 6 14 0v-5M22 10v6"/>
+            </svg>
+            <span>MSc Data Science dissertation <span class="institution"><span>&middot; </span>University of York, 2024</span></span>
+          </p>
+          <h1 id="title">Smoking and<br /> facial acne</h1>
           <p class="hero-intro">
             I used NHS dermatology records to study whether smoking was
             associated with having facial acne and, among patients with facial
             acne, with how severe it was.
           </p>
-          <a class="primary-link" href="#findings">
+          <a class="ts-button" href="#findings">
             Explore the findings <span aria-hidden="true">&darr;</span>
           </a>
         </div>
+        <img class="portrait" src="assets/profile.webp" width="1536" height="1024" alt="" fetchpriority="high" />
+      </section>
 
-        <!-- The two headline estimates refer to different analysis groups. -->
-        <aside class="hero-results" aria-labelledby="headline-results">
-          <h2 id="headline-results">Smoking and the odds of acne</h2>
-          <p>Smokers compared with non-smokers</p>
+      <!-- The two headline estimates refer to different analysis groups. -->
+      <aside class="hero-results" aria-labelledby="headline-results">
+        <div class="wrap comparison">
+          <div>
+            <h2 id="headline-results">Smoking and the odds of acne</h2>
+            <p>Smokers compared with non-smokers</p>
+          </div>
           <dl class="hero-estimates">
             <div>
               <dt>
                 Facial acne present vs absent
-                <small>Unadjusted &middot; 1,982 records</small>
+                <small>Unadjusted &middot; <span class="stat">1,982</span> records</small>
               </dt>
               <dd>0.54 <abbr title="Odds ratio">OR</abbr></dd>
             </div>
             <div>
               <dt>
                 Severe vs mild facial acne
-                <small>Adjusted &middot; 1,904 records</small>
+                <small>Adjusted &middot; <span class="stat">1,904</span> records</small>
               </dt>
               <dd>3.13 <abbr title="Odds ratio">OR</abbr></dd>
             </div>
           </dl>
           <p class="hero-note">Both estimates describe associations within a specialist clinic sample.</p>
-        </aside>
-      </div>
+        </div>
+      </aside>
 
       <!-- One set of section links serves the desktop rail and the mobile bar. -->
       <div class="study-layout wrap">
         <nav class="section-nav" aria-label="On this page">
+          <strong>On this page</strong>
           <a href="#study" aria-current="location">The study</a>
+          <a href="#cohort">Cohort</a>
           <a href="#findings">Findings</a>
+          <a href="#prediction">Prediction</a>
           <a href="#reflection">Reflection</a>
           <a href="#materials">Study Notes</a>
         </nav>
@@ -81,40 +103,42 @@
             </p>
             <p>
               This was a retrospective observational study. The records spanned
-              15 years, but the analysis did not establish whether smoking
+              <span class="stat">15</span> years, but the analysis did not establish whether smoking
               preceded acne or changes in severity.
             </p>
+          </section>
 
-            <h3>Who was included?</h3>
+          <section class="study-section" id="cohort" aria-labelledby="cohort-title">
+            <h2 id="cohort-title">Who was included?</h2>
             <ol class="cohort">
               <li>
-                <strong>2,244</strong>
+                <strong style="--count: 2244">2,244</strong>
                 <span>Available records</span>
-                <p>Of 4,392 recorded variables, 350 remained after excluding variables with more than 80% missing data.</p>
+                <p>Of <span class="stat">4,392</span> recorded variables, <span class="stat">350</span> remained after excluding variables with more than <span class="stat">80%</span> missing data.</p>
               </li>
               <li>
-                <strong>1,982</strong>
+                <strong style="--count: 1982">1,982</strong>
                 <span>Presence analysis</span>
-                <p>I excluded 262 records without a facial acne grade, then compared grade 0 with grades 1-12.</p>
+                <p>I excluded <span class="stat">262</span> records without a facial acne grade, then compared grade <span class="stat">0</span> with grades <span class="stat">1-12</span>.</p>
               </li>
               <li>
-                <strong>1,904</strong>
+                <strong style="--count: 1904">1,904</strong>
                 <span>Severity analysis</span>
-                <p>I excluded the 78 records with grade 0, leaving patients with mild, moderate or severe facial acne.</p>
+                <p>I excluded the <span class="stat">78</span> records with grade <span class="stat">0</span>, leaving patients with mild, moderate or severe facial acne.</p>
               </li>
             </ol>
 
-            <figure class="severity-figure">
-              <figcaption>Facial acne severity among the 1,904 included records</figcaption>
+            <figure class="severity-figure" data-picture>
+              <figcaption>Facial acne severity among the <span class="stat">1,904</span> included records</figcaption>
               <div class="severity-bar" aria-hidden="true">
                 <span class="severity-mild" style="--count: 1323"></span>
                 <span class="severity-moderate" style="--count: 498"></span>
                 <span class="severity-severe" style="--count: 83"></span>
               </div>
               <ul class="severity-key">
-                <li><span class="severity-mild" aria-hidden="true"></span><strong>Mild</strong> 1,323 (69.5%), grades 1-4</li>
-                <li><span class="severity-moderate" aria-hidden="true"></span><strong>Moderate</strong> 498 (26.2%), grades 5-8</li>
-                <li><span class="severity-severe" aria-hidden="true"></span><strong>Severe</strong> 83 (4.4%), grades 9-12</li>
+                <li><span class="severity-mild" aria-hidden="true"></span><strong>Mild</strong> <span class="stat">1,323</span> (<span class="stat">69.5%</span>), grades <span class="stat">1-4</span></li>
+                <li><span class="severity-moderate" aria-hidden="true"></span><strong>Moderate</strong> <span class="stat">498</span> (<span class="stat">26.2%</span>), grades <span class="stat">5-8</span></li>
+                <li><span class="severity-severe" aria-hidden="true"></span><strong>Severe</strong> <span class="stat">83</span> (<span class="stat">4.4%</span>), grades <span class="stat">9-12</span></li>
               </ul>
             </figure>
 
@@ -149,8 +173,8 @@
             <p class="section-lead">
               Among patients with facial acne, smokers had higher odds of
               severe versus mild acne than non-smokers. After adjustment,
-              the estimated odds ratio was 3.13 for severe versus mild acne
-              and 1.40 for moderate versus mild acne.
+              the estimated odds ratio was <span class="stat">3.13</span> for severe versus mild acne
+              and <span class="stat">1.40</span> for moderate versus mild acne.
             </p>
 
             <div class="results-panel">
@@ -167,14 +191,14 @@
                 <p id="model-description" class="supporting">
                   Adjusted for age, sex, age at acne onset, acne duration and family history.
                 </p>
-                <figure class="forest-figure" id="forest-figure" aria-hidden="true" hidden>
+                <figure class="forest-figure" id="forest-figure" data-picture hidden>
                   <!-- The table gives the exact displayed estimates for the same plot. -->
-                  <div id="forest-chart" class="forest-chart"></div>
+                  <div id="forest-chart" class="forest-chart" aria-hidden="true"></div>
                   <figcaption>
-                    Odds ratio on a log scale. The dashed line marks an odds ratio of 1.
+                    Odds ratio on a log scale. The dashed line marks an odds ratio of <span class="stat">1</span>.
                   </figcaption>
                 </figure>
-                <div class="table-scroll">
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Smoking estimates">
                   <table id="result-table">
                     <caption class="sr-only">Odds ratios by severity for smokers compared with non-smokers</caption>
                     <thead>
@@ -203,7 +227,7 @@
                 </div>
               </div>
               <p class="supporting results-note">
-                The analysis included 1,904 records. Non-smokers were the
+                The analysis included <span class="stat">1,904</span> records. Non-smokers were the
                 reference group. The confidence limits are approximate because
                 they were converted from rounded log-odds limits.
               </p>
@@ -215,119 +239,121 @@
               <h3 id="presence-title">Reading the presence result</h3>
               <p>
                 In the separate, unadjusted presence analysis, smokers had lower
-                odds of having facial acne (OR 0.54, approximate 95% CI
-                0.31-0.95, p = 0.032). The comparison involved 1,904 patients
-                with facial acne and just 78 without it, all from the same acne
+                odds of having facial acne (OR <span class="stat">0.54</span>, approximate <span class="stat">95%</span> CI
+                <span class="stat">0.31-0.95</span>, p = <span class="stat">0.032</span>). The comparison involved <span class="stat">1,904</span> patients
+                with facial acne and just <span class="stat">78</span> without it, all from the same acne
                 service. Referral patterns, differences between the groups and
                 uncertain exposure timing limit what this comparison can tell
                 us about smoking and acne in the wider population.
               </p>
             </aside>
+          </section>
 
-            <div class="prediction" id="prediction">
-              <h3>How well could the model predict severity?</h3>
-              <p>
-                The random forest tried to distinguish mild acne from
-                moderate-to-severe acne. On the held-out test set it had limited
-                ability to separate the two groups.
-              </p>
+          <section class="study-section" id="prediction" aria-labelledby="prediction-title">
+            <h2 id="prediction-title">How well could the model predict severity?</h2>
+            <p>
+              The random forest tried to distinguish mild acne from
+              moderate-to-severe acne. On the held-out test set it had limited
+              ability to separate the two groups.
+            </p>
 
-              <dl class="prediction-metrics">
-                <div>
-                  <dt>ROC AUC</dt>
-                  <dd>0.61</dd>
-                </div>
-                <div>
-                  <dt>Balanced accuracy</dt>
-                  <dd>58.6%</dd>
-                </div>
-                <div>
-                  <dt>Moderate-to-severe recall</dt>
-                  <dd>43%</dd>
-                </div>
-              </dl>
+            <dl class="prediction-metrics">
+              <div>
+                <dt>ROC AUC</dt>
+                <dd>0.61</dd>
+              </div>
+              <div>
+                <dt>Balanced accuracy</dt>
+                <dd>58.6%</dd>
+              </div>
+              <div>
+                <dt>Moderate-to-severe recall</dt>
+                <dd>43%</dd>
+              </div>
+            </dl>
 
-              <p>
-                The model missed more than half of the moderate-to-severe
-                cases. Its overall accuracy was 65%, compared with 69.4%
-                from always predicting mild. That simple baseline had 50%
-                balanced accuracy and caught none of the moderate-to-severe cases.
-              </p>
+            <p>
+              The model missed more than half of the moderate-to-severe
+              cases. Its overall accuracy was <span class="stat">65%</span>, compared with <span class="stat">69.4%</span>
+              from always predicting mild. That simple baseline had <span class="stat">50%</span>
+              balanced accuracy and caught none of the moderate-to-severe cases.
+            </p>
 
-              <details class="disclosure">
-                <summary>ROC curve, SHAP and class-level results</summary>
-                <div class="disclosure-body">
-                  <div class="figure-grid">
-                    <figure>
-                      <a href="assets/archived-roc.png" aria-label="Open the ROC curve at full size">
-                        <img
-                          src="assets/archived-roc.png"
-                          width="726"
-                          height="623"
-                          loading="lazy"
-                          alt="ROC curve for moderate-to-severe acne, with an area under the curve of 0.61."
-                        />
-                      </a>
-                      <figcaption>
-                        ROC curve for the test set. An AUC of 0.61 indicates limited discrimination.
-                      </figcaption>
-                    </figure>
-                    <figure>
-                      <a href="assets/archived-shap.png" aria-label="Open the SHAP plot at full size">
-                        <img
-                          src="assets/archived-shap.png"
-                          width="767"
-                          height="775"
-                          loading="lazy"
-                          alt="Mean absolute SHAP values. The female indicator, age and acne duration have the largest average contributions."
-                        />
-                      </a>
-                      <figcaption>
-                        Mean absolute SHAP values show how much each feature
-                        contributed to the model's output for moderate-to-severe
-                        acne. The female indicator, age and acne duration ranked highest.
-                      </figcaption>
-                    </figure>
-                  </div>
-                  <p class="supporting">
-                    In the SHAP plot, the labelled categories for sex, smoking and
-                    family history correspond to female, non-smoker and no family
-                    history. Skin categories are shown separately. The bars
-                    describe the size of each contribution to the model output.
-                  </p>
-                  <div class="table-scroll" tabindex="0" role="region" aria-label="Test set classification table">
-                    <table class="classification-table">
-                      <caption>Test set classification results (572 records)</caption>
-                      <thead>
-                        <tr>
-                          <th scope="col">Class</th>
-                          <th scope="col">Precision</th>
-                          <th scope="col">Recall</th>
-                          <th scope="col">F1</th>
-                          <th scope="col">Records</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <th scope="row">Mild</th>
-                          <td>0.75</td>
-                          <td>0.74</td>
-                          <td>0.74</td>
-                          <td>397</td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Moderate-to-severe</th>
-                          <td>0.42</td>
-                          <td>0.43</td>
-                          <td>0.43</td>
-                          <td>175</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
+            <details class="disclosure" open>
+              <summary>ROC curve, SHAP and class-level results</summary>
+              <div class="disclosure-body">
+                <div class="figure-grid">
+                  <figure>
+                    <a href="assets/archived-roc.png" aria-label="Open the ROC curve at full size">
+                      <img
+                        src="assets/archived-roc.png"
+                        width="726"
+                        height="623"
+                        loading="lazy"
+                        alt="ROC curve for moderate-to-severe acne, with an area under the curve of 0.61."
+                      />
+                    </a>
+                    <figcaption>
+                      <strong>ROC curve</strong>
+                      ROC curve for the test set. An AUC of <span class="stat">0.61</span> indicates limited discrimination.
+                    </figcaption>
+                  </figure>
+                  <figure>
+                    <a href="assets/archived-shap.png" aria-label="Open the SHAP plot at full size">
+                      <img
+                        src="assets/archived-shap.png"
+                        width="767"
+                        height="775"
+                        loading="lazy"
+                        alt="Mean absolute SHAP values. The female indicator, age and acne duration have the largest average contributions."
+                      />
+                    </a>
+                    <figcaption>
+                      <strong>SHAP values</strong>
+                      Mean absolute SHAP values show how much each feature
+                      contributed to the model's output for moderate-to-severe
+                      acne. The female indicator, age and acne duration ranked highest.
+                    </figcaption>
+                  </figure>
                 </div>
-              </details>
-            </div>
+                <p class="supporting">
+                  In the SHAP plot, the labelled categories for sex, smoking and
+                  family history correspond to female, non-smoker and no family
+                  history. Skin categories are shown separately. The bars
+                  describe the size of each contribution to the model output.
+                </p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Test set classification table">
+                  <table class="classification-table">
+                    <caption>Test set classification results (<span class="stat">572</span> records)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Class</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Recall</th>
+                        <th scope="col">F1</th>
+                        <th scope="col">Records</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Mild</th>
+                        <td>0.75</td>
+                        <td>0.74</td>
+                        <td>0.74</td>
+                        <td>397</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Moderate-to-severe</th>
+                        <td>0.42</td>
+                        <td>0.43</td>
+                        <td>0.43</td>
+                        <td>175</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
           </section>
 
           <section class="study-section" id="reflection" aria-labelledby="reflection-title">
@@ -368,7 +394,7 @@
               <article>
                 <h3>Keep the claim within the study design</h3>
                 <p>
-                  Only 83 patients were in the severe group. I would examine
+                  Only <span class="stat">83</span> patients were in the severe group. I would examine
                   referral selection, exposure timing and potential confounders
                   before interpreting the estimates beyond this clinic sample.
                 </p>
@@ -404,8 +430,10 @@
                 </a>
               </li>
             </ul>
+          </section>
 
-            <h3>Data access and ethics</h3>
+          <section class="study-section" aria-labelledby="ethics-title">
+            <h2 id="ethics-title">Data access and ethics</h2>
             <p>
               I worked with anonymised dermatology records under a University-NHS
               data-sharing agreement. My access ended with the dissertation. These are aggregated results and figures.
@@ -416,7 +444,7 @@
             <h3>Acknowledgements</h3>
             <p>
               I completed this study for my MSc in Data Science at the University
-              of York. I am grateful to Dr Alison Layton and Dr Lewis Paton for their
+              of York. I am grateful to <a href="https://www.hyms.ac.uk/about/people/alison-layton" target="_blank" rel="noopener noreferrer">Professor Alison Layton</a> and <a href="https://www.hyms.ac.uk/about/people/lewis-paton" target="_blank" rel="noopener noreferrer">Dr Lewis Paton</a> for their
               clinical and statistical guidance, and dissertation supervision.
             </p>
           </section>
@@ -430,9 +458,15 @@
         <p>Interested in applied data science & analytics, machine learning & AI, and Research.</p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/Vatsal1236/msc-smoking-and-acne">Project on GitHub <span aria-hidden="true">&nearr;</span></a>
         <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
       </div>
     </footer>
+    <dialog id="figure-viewer" aria-labelledby="viewer-title">
+      <form method="dialog">
+        <strong id="viewer-title"></strong>
+        <button aria-label="Close figure" autofocus>&times;</button>
+      </form>
+      <div class="viewer-body" tabindex="0" role="region" aria-labelledby="viewer-title"></div>
+    </dialog>
   </body>
 </html>

@@ -10,7 +10,6 @@ function setUpModelSwitch() {
   const chart = document.getElementById("forest-chart");
   const tableBody = document.getElementById("estimate-rows");
   const description = document.getElementById("model-description");
-  const output = document.getElementById("model-output");
   const status = document.getElementById("model-announcement");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const modelDescriptions = {
@@ -35,27 +34,23 @@ function setUpModelSwitch() {
     return element;
   }
 
-  function drawPlot(rows) {
-    const plot = document.createDocumentFragment();
-
-    for (const row of rows) {
+  // Keep the same marks between models so their positions can transition.
+  function createPlot(rows) {
+    const marks = rows.map((row) => {
       const line = chartElement("forest-row");
       const label = chartElement("forest-label", row.comparison);
+      const value = chartElement("forest-value");
+      label.append(value);
       const track = chartElement("forest-track");
       const reference = chartElement("forest-reference");
       const interval = chartElement("forest-interval");
       const point = chartElement("forest-point");
-      const lower = position(row.ci_lower);
-      const upper = position(row.ci_upper);
-
       reference.style.setProperty("--position", position(1) + "%");
-      interval.style.setProperty("--position", lower + "%");
-      interval.style.setProperty("--width", (upper - lower) + "%");
-      point.style.setProperty("--position", position(row.or) + "%");
       track.append(reference, interval, point);
       line.append(label, track);
-      plot.append(line);
-    }
+      chart.append(line);
+      return { value, interval, point };
+    });
 
     const axis = chartElement("forest-ticks");
     for (const value of ticks) {
@@ -63,16 +58,23 @@ function setUpModelSwitch() {
       label.style.setProperty("--position", position(value) + "%");
       axis.append(label);
     }
-    plot.append(axis);
-    chart.replaceChildren(plot);
+    chart.append(axis);
+    return marks;
   }
+
+  const modelRows = (model) => estimates.filter((row) => row.model === model);
+  const marks = createPlot(modelRows(selectedModel));
 
   // Both displays use the same estimates, including the rounded CI conversions.
   function render(model) {
-    const rows = estimates.filter((row) => row.model === model);
-    drawPlot(rows);
+    const tableRows = modelRows(model).map((row, index) => {
+      const mark = marks[index];
+      const lower = position(row.ci_lower);
+      mark.value.textContent = row.or.toFixed(2);
+      mark.interval.style.setProperty("--position", lower + "%");
+      mark.interval.style.setProperty("--width", (position(row.ci_upper) - lower) + "%");
+      mark.point.style.setProperty("--position", position(row.or) + "%");
 
-    const tableRows = rows.map((row) => {
       const tr = document.createElement("tr");
       const label = document.createElement("th");
       label.scope = "row";
@@ -107,11 +109,8 @@ function setUpModelSwitch() {
       // Update the view in place and leave keyboard focus on the control.
       status.textContent = button.textContent.trim() + " estimates shown.";
       animation?.cancel();
-      if (!reduceMotion.matches && typeof output.animate === "function") {
-        animation = output.animate(
-          [{ opacity: 0.7, transform: "translateY(3px)" }, { opacity: 1, transform: "translateY(0)" }],
-          { duration: 160, easing: "ease-out" },
-        );
+      if (!reduceMotion.matches && tableBody.animate) {
+        animation = tableBody.animate([{ opacity: 0.85 }, { opacity: 1 }], { duration: 240 });
       }
     });
   }
@@ -125,20 +124,19 @@ function trackStudySections() {
   const nav = document.querySelector(".section-nav");
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
-  const mobileNav = window.matchMedia("(max-width: 51rem)");
   let currentIndex = 0;
   let framePending = false;
 
   // Read the boundary below the sticky bar and check at most once per frame.
   function update() {
     framePending = false;
-    const navBottom = mobileNav.matches ? nav.getBoundingClientRect().bottom : 0;
+    const navBottom = getComputedStyle(nav).flexDirection === "row" ? nav.offsetHeight : 0;
     const readingLine = Math.max(100, navBottom + 32);
     const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
     let activeIndex = 0;
 
     for (const [index, section] of sections.entries()) {
-      if (section.getBoundingClientRect().top <= readingLine) activeIndex = index;
+      if (links[index].offsetWidth && section.getBoundingClientRect().top <= readingLine) activeIndex = index;
     }
     if (atBottom) activeIndex = sections.length - 1;
     if (activeIndex === currentIndex) return;
@@ -161,5 +159,29 @@ function trackStudySections() {
   update();
 }
 
+function setUpFigureViewer() {
+  const dialog = document.getElementById("figure-viewer");
+  if (!dialog.showModal) return;
+  const body = dialog.querySelector(".viewer-body");
+  for (const link of document.querySelectorAll(".figure-grid a")) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      // Preserve the PNG href for open-in-new-tab and no-script readers.
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const image = link.querySelector("img").cloneNode();
+      image.loading = "eager";
+      body.replaceChildren(image);
+      dialog.querySelector("strong").textContent = link.closest("figure").querySelector("strong").textContent;
+      dialog.showModal();
+      body.scrollTo(0, 0);
+    });
+  }
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+
 setUpModelSwitch();
 trackStudySections();
+setUpFigureViewer();
